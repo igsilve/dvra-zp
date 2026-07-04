@@ -1,0 +1,20 @@
+{
+ "cm_id": "T70",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The token endpoint (app/apis/auth/services/get_token_service.py) has no account lockout or authentication throttling, allowing unlimited brute-force of passwords. slowapi is available (app/rate_limiting.py) but not applied.",
+  "code_to_fix": "# app/apis/auth/services/get_token_service.py\n@router.post(\"/token\")\nasync def get_token(form_data, db=Depends(get_db)):\n    user = authenticate_user(db, form_data.username, form_data.password)  # no throttling / lockout",
+  "required_fix": "# Apply slowapi throttling and track failed attempts per account/IP.\nfrom rate_limiting import limiter\n\n@router.post(\"/token\")\n@limiter.limit(\"5/minute\")\nasync def get_token(request: Request, form_data=Depends(), db=Depends(get_db)):\n    ...\n# Additionally track consecutive failures per username and lock the account for a cooldown period after a threshold.",
+  "success_criteria": [
+   "Login endpoint enforces rate limiting",
+   "Repeated failed logins trigger lockout/backoff",
+   "Lockout counters reset on successful auth"
+  ],
+  "category": "CODE_FIX",
+  "title": "Implement account lockout or authentication throttling for system accounts",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T70/"
+ }
+}

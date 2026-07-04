@@ -1,0 +1,130 @@
+{
+ "domains": {
+  "authentication": [
+   "T2",
+   "T20",
+   "T69",
+   "T70",
+   "T281",
+   "T284",
+   "T338",
+   "T394",
+   "T1919",
+   "T558"
+  ],
+  "authorization": [
+   "T184",
+   "T378",
+   "T50",
+   "T2598",
+   "T2600"
+  ],
+  "injection": [
+   "CT435",
+   "T38",
+   "T43",
+   "T2599"
+  ],
+  "cryptography": [
+   "T59",
+   "T60",
+   "T151",
+   "T156",
+   "T21"
+  ],
+  "secrets-management": [
+   "T76",
+   "T214",
+   "T295"
+  ],
+  "shell-security": [
+   "T4433",
+   "T4434",
+   "T4435",
+   "T4436",
+   "T4437",
+   "T4438",
+   "T4439",
+   "T4440",
+   "T4441",
+   "T4442",
+   "T4443"
+  ],
+  "container-security": [
+   "T4746",
+   "T4751",
+   "T2256"
+  ],
+  "api-security": [
+   "T35",
+   "T49",
+   "T536",
+   "T1362",
+   "T374",
+   "T573",
+   "T2139",
+   "T1365"
+  ],
+  "database-security": [
+   "T19",
+   "T2602"
+  ],
+  "dependency-management": [
+   "T186"
+  ]
+ },
+ "cm2domain": {
+  "T2": "authentication",
+  "T20": "authentication",
+  "T69": "authentication",
+  "T70": "authentication",
+  "T281": "authentication",
+  "T284": "authentication",
+  "T338": "authentication",
+  "T394": "authentication",
+  "T1919": "authentication",
+  "T558": "authentication",
+  "T184": "authorization",
+  "T378": "authorization",
+  "T50": "authorization",
+  "T2598": "authorization",
+  "T2600": "authorization",
+  "CT435": "injection",
+  "T38": "injection",
+  "T43": "injection",
+  "T2599": "injection",
+  "T59": "cryptography",
+  "T60": "cryptography",
+  "T151": "cryptography",
+  "T156": "cryptography",
+  "T21": "cryptography",
+  "T76": "secrets-management",
+  "T214": "secrets-management",
+  "T295": "secrets-management",
+  "T4433": "shell-security",
+  "T4434": "shell-security",
+  "T4435": "shell-security",
+  "T4436": "shell-security",
+  "T4437": "shell-security",
+  "T4438": "shell-security",
+  "T4439": "shell-security",
+  "T4440": "shell-security",
+  "T4441": "shell-security",
+  "T4442": "shell-security",
+  "T4443": "shell-security",
+  "T4746": "container-security",
+  "T4751": "container-security",
+  "T2256": "container-security",
+  "T35": "api-security",
+  "T49": "api-security",
+  "T536": "api-security",
+  "T1362": "api-security",
+  "T374": "api-security",
+  "T573": "api-security",
+  "T2139": "api-security",
+  "T1365": "api-security",
+  "T19": "database-security",
+  "T2602": "database-security",
+  "T186": "dependency-management"
+ }
+}

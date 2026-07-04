@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4440",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Scripts and the shell-exec path run with the container user's privileges; combined with passwordless sudo (Dockerfile) this weakens access control. Restrict what scripts may do.",
+  "code_to_fix": "# Dockerfile grants NOPASSWD sudo for find; scripts run as the container user.",
+  "required_fix": "# Remove passwordless sudo (see T4746/T214); run scripts as least-privilege non-root; restrict script file permissions to the owner.",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Enforce access controls (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4440/"
+ }
+}

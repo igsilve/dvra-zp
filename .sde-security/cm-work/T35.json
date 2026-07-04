@@ -1,0 +1,20 @@
+{
+ "cm_id": "T35",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The FastAPI app (app/init_app.py) sets no limits on request header/body size and no security response headers. Uvicorn is started without hardened limits (docker-compose.yml command).",
+  "code_to_fix": "# app/init_app.py init_app(): only CORS middleware is added; no request-size limit, no security headers.\n# docker-compose.yml: uvicorn main:app --host 0.0.0.0 --port 8091 --workers 1 --reload",
+  "required_fix": "# Add middleware to cap request body size and set security headers; remove --reload in production.\n@app.middleware(\"http\")\nasync def limit_and_harden(request, call_next):\n    cl = request.headers.get(\"content-length\")\n    if cl and int(cl) > 1_048_576:  # 1 MB\n        return JSONResponse(status_code=413, content={\"detail\": \"Payload too large\"})\n    resp = await call_next(request)\n    resp.headers[\"X-Content-Type-Options\"] = \"nosniff\"\n    resp.headers[\"X-Frame-Options\"] = \"DENY\"\n    return resp\n# Run uvicorn without --reload and with an explicit --limit-concurrency in production.",
+  "success_criteria": [
+   "Request header/body sizes are bounded",
+   "Security response headers are set",
+   "Debug/reload server options are disabled in production"
+  ],
+  "category": "CODE_FIX",
+  "title": "Fine-tune HTTP server settings",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T35/"
+ }
+}

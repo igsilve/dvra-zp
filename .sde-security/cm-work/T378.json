@@ -1,0 +1,20 @@
+{
+ "cm_id": "T378",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "app/apis/orders/services/get_order_service.py returns any order by id to any Customer, with no check that the order belongs to the requester (Insecure Direct Object Reference / broken object-level authorization).",
+  "code_to_fix": "# app/apis/orders/services/get_order_service.py\n@router.get(\"/orders/{order_id}\")\ndef get_order(order_id: int, db=Depends(get_db), auth=Depends(RolesBasedAuthChecker([UserRole.CUSTOMER]))):\n    db_order = db.query(Order).filter(Order.id == order_id).first()\n    return db_order  # no ownership check",
+  "required_fix": "# Require the current user and verify ownership before returning the object.\n@router.get(\"/orders/{order_id}\")\ndef get_order(order_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):\n    db_order = db.query(Order).filter(Order.id == order_id, Order.user_id == current_user.id).first()\n    if db_order is None:\n        raise HTTPException(status_code=404, detail=\"Order not found\")\n    return db_order",
+  "success_criteria": [
+   "Data-object endpoints verify the requester owns/may access the object",
+   "IDOR on /orders/{id} is not possible",
+   "Non-owners receive 404/403, not the object"
+  ],
+  "category": "CODE_FIX",
+  "title": "Authorize every request for data objects",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T378/"
+ }
+}

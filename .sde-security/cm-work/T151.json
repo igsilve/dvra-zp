@@ -1,0 +1,18 @@
+{
+ "cm_id": "T151",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Security-sensitive values are generated with the non-cryptographic random module: the JWT secret (app/config.py random.choices) and referral codes (app/apis/referrals/utils.py random.choice). random is predictable and unsuitable for secrets.",
+  "code_to_fix": "# app/config.py\nreturn \"\".join(random.choices(\"1234567890\", k=6))\n# app/apis/referrals/utils.py\nreturn \"\".join(random.choice(characters) for _ in range(8))",
+  "required_fix": "# Use the secrets module for all security-sensitive randomness.\nimport secrets\n# config secret (better: require from env, see T284):\nsecret = secrets.token_urlsafe(48)\n# referral code:\nreturn \"\".join(secrets.choice(characters) for _ in range(8))",
+  "success_criteria": [
+   "All security-sensitive random values use secrets/os.urandom",
+   "No use of the random module for tokens/codes/keys"
+  ],
+  "title": "Use cryptographically secure random numbers",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T151/"
+ }
+}

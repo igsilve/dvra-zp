@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    command: bash -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8091 --workers 1 --reload"
+    command: bash -c "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8091 --workers 1"
     volumes:
       - ./app/:/app/
     ports:
@@ -9,22 +9,30 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    privileged: true
-    cap_add:
-      - SYS_ADMIN
+    # Least privilege: no privileged mode, drop all Linux capabilities, and
+    # prevent privilege escalation via setuid binaries.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=${POSTGRES_USER:?set POSTGRES_USER in the environment}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the environment}
       - POSTGRES_SERVER=db
       - POSTGRES_PORT=5432
       - POSTGRES_DB=restaurant
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?set JWT_SECRET_KEY in the environment}
   db:
     image: postgres:15.4-alpine
     volumes:
       - pg_volume:/var/lib/postgresql/data/
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=${POSTGRES_USER:?set POSTGRES_USER in the environment}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the environment}
       - POSTGRES_DB=restaurant
       - PGDATA=/var/lib/postgresql/data/pgdata
     healthcheck:

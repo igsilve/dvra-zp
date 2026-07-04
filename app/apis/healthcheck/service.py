@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Response
+from fastapi import APIRouter
 
 router = APIRouter()
 
 
 @router.get("/healthcheck")
-def healthcheck(response: Response):
-    response.headers["X-Powered-By"] = "Python 3.10, FastAPI ^0.103.0"
+def healthcheck():
+    # Do not advertise the framework/version (information exposure).
     return {"ok": True}

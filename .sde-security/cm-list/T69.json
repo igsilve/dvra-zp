@@ -1,0 +1,1 @@
+{"cm_id": "T69", "full_id": "31954-T69", "title": "Strong password requirements for server-to-server system accounts", "priority": 8, "phase": "requirements", "desc": "Ensure that system accounts used in server-to-server authentication meet at least the same minimum password requirements as end-user accounts.", "category": "CODE_FIX"}

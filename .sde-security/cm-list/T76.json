@@ -1,0 +1,1 @@
+{"cm_id": "T76", "full_id": "31954-T76", "title": "Do not hardcode passwords", "priority": 10, "phase": "development", "desc": "Avoid hard-coding passwords, secret keys, or API tokens anywhere in the application. Use configuration files with encrypted passwords instead.", "category": "CODE_FIX"}

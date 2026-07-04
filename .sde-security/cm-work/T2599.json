@@ -1,0 +1,20 @@
+{
+ "cm_id": "T2599",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The database connection string is assembled from environment values in app/config.py (DATABASE_URL f-string). If any component (user, password, host, db) is attacker-influenced, connection-string parameter pollution could redirect the connection or alter options.",
+  "code_to_fix": "# app/config.py\n@property\ndef DATABASE_URL(self):\n    return f\"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}\"",
+  "required_fix": "# Treat connection parameters as trusted config only; validate/whitelist and URL-encode components; never derive them from user input.\nfrom urllib.parse import quote_plus\nurl = f\"postgresql://{quote_plus(user)}:{quote_plus(pw)}@{host}:{int(port)}/{db_name}\"\n# Ensure POSTGRES_* come only from a trusted secret store, not request data.",
+  "success_criteria": [
+   "Connection-string components are never influenced by user input",
+   "Components are validated/encoded",
+   "Port is coerced to int and host/db are whitelisted"
+  ],
+  "category": "CODE_FIX",
+  "title": "Protect against connection string parameter pollution",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2599/"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "cm_id": "T20",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The API uses stateless JWTs (app/apis/auth/utils/utils.py create_access_token) as its session mechanism. Tokens are not rotated on privilege change and there is no server-side invalidation, enabling session-fixation / token-replay after a role change.",
+  "code_to_fix": "# app/apis/auth/utils/utils.py (create_access_token) and app/apis/auth/utils/jwt_auth.py\n# Token payload has only {sub, exp}; no jti, no rotation after auth/role change.",
+  "required_fix": "# Add a unique token identifier (jti) and issue a fresh token after authentication and after any privilege change.\nimport uuid\n\ndef create_access_token(data: dict, expires_delta=None):\n    to_encode = data.copy()\n    expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=15))\n    to_encode.update({\"exp\": expire, \"jti\": str(uuid.uuid4()), \"iat\": datetime.now(timezone.utc)})\n    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\n# On role change (users/services/update_user_role_service.py) require the user to re-authenticate / invalidate prior tokens (maintain a jti denylist keyed on user+issued-at).",
+  "success_criteria": [
+   "JWTs include a unique jti and iat claim",
+   "A fresh token is required after authentication and after any role/privilege change",
+   "Old tokens are rejected after privilege elevation"
+  ],
+  "category": "CODE_FIX",
+  "title": "Generate unique session IDs and reset old IDs after authentication",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T20/"
+ }
+}

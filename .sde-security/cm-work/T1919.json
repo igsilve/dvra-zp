@@ -1,0 +1,19 @@
+{
+ "cm_id": "T1919",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "JWTs are decoded with signature verification disabled (app/apis/auth/utils/jwt_auth.py VERIFY_SIGNATURE=False) and signed with a weak default key (app/config.py). This allows attackers to forge tokens and impersonate any user, including Chef.",
+  "code_to_fix": "# app/apis/auth/utils/jwt_auth.py\nVERIFY_SIGNATURE = False\npayload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={\"verify_signature\": VERIFY_SIGNATURE})",
+  "required_fix": "# Verify signature and expiration, pin the algorithm, and use a strong secret.\npayload = jwt.decode(\n    token, SECRET_KEY, algorithms=[\"HS256\"],\n    options={\"verify_signature\": True, \"verify_exp\": True, \"require\": [\"exp\", \"sub\"]},\n)\n# SECRET_KEY must be a >=32-char high-entropy value from the environment (see T284).",
+  "success_criteria": [
+   "JWT signature verification is enabled everywhere",
+   "Algorithm is explicitly pinned (no alg confusion)",
+   "Forged/expired tokens are rejected"
+  ],
+  "title": "Use JSON Web Token (JWT) securely",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T1919/"
+ }
+}

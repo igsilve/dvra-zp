@@ -1,0 +1,19 @@
+{
+ "cm_id": "T60",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Passwords use bcrypt via passlib (good), but JWTs use HS256 with a 6-digit default secret (app/config.py) - an inadequate key length/strength for the algorithm. Approved algorithms must be paired with adequate key material.",
+  "code_to_fix": "# app/config.py generate_random_secret() -> 6 numeric digits; used as HS256 key.\n# app/apis/auth/utils/utils.py -> jwt.encode(..., algorithm='HS256')",
+  "required_fix": "# Keep bcrypt for passwords. For JWT HS256 use a >=256-bit random key from the environment (see T284),\n# or migrate to asymmetric RS256/EdDSA with a managed key pair. Do not use short/numeric secrets.",
+  "success_criteria": [
+   "Cryptographic keys meet minimum length for the algorithm (>=256-bit for HS256)",
+   "Only approved algorithms/parameters are used",
+   "No weak/default key material remains"
+  ],
+  "title": "Use correct and approved cryptographic algorithms, parameters, and key lengths",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T60/"
+ }
+}

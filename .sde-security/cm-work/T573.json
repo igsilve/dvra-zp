@@ -1,0 +1,19 @@
+{
+ "cm_id": "T573",
+ "category": "INFRA",
+ "library_sourced": false,
+ "content_fields": {
+  "title": "Prevent UDDI/ebXML spoofing",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T573/",
+  "doc_only": true,
+  "guidance": "Prevent UDDI/ebXML spoofing for applications that rely on registry/discovery services (accept only signed, verified messages from trusted registries).",
+  "why_not_code_fixable": {
+   "searched": "app/apis/**/*.py, pyproject.toml, app/apis/router.py",
+   "found": "A REST/JSON API (FastAPI) with no UDDI or ebXML registry/discovery integration",
+   "missing": "No UDDI/ebXML/service-registry client or discovery code exists in the repository",
+   "conclusion": "The application does not use UDDI/ebXML discovery services, so there is no code to modify; this control is not applicable to the current architecture"
+  },
+  "recommended_action": "If a service registry/discovery mechanism is introduced in the future, only trust signed and verified registry messages; document current non-applicability."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T214",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "dockerfile",
+  "guidance": "Confidential material (DB credentials, JWT secret) is passed via environment/compose and the container runs with broad privileges. The Dockerfile grants passwordless sudo for find and the compose service runs privileged with SYS_ADMIN, weakening protection of confidential files on the server.",
+  "code_to_fix": "# Dockerfile\nRUN echo 'ALL ALL=(ALL) NOPASSWD: /usr/bin/find' | sudo tee /etc/sudoers.d/find_nopasswd\n# docker-compose.yml: privileged: true ; cap_add: [SYS_ADMIN]",
+  "required_fix": "# Remove passwordless sudo, drop privileged mode and unnecessary capabilities, and restrict file permissions.\n# Dockerfile: delete the sudoers NOPASSWD line; do not install sudo.\n# docker-compose.yml: remove `privileged: true` and `cap_add: [SYS_ADMIN]`; run as non-root (USER app) with least privilege.\n# Ensure secret files (if any) are mode 600 and owned by the app user.",
+  "success_criteria": [
+   "No passwordless sudo in the image",
+   "Container drops privileged mode and unneeded capabilities",
+   "Confidential files are least-privilege and owned by the app user"
+  ],
+  "title": "Protect confidential files on operating system or server",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T214/"
+ }
+}

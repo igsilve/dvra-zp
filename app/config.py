@@ -1,5 +1,5 @@
 import os
-import random
+import secrets
 from pathlib import Path
 from typing import Optional
 
@@ -19,18 +19,33 @@ class ENV(Enum):
 ENVIRONMENT = ENV(os.getenv("ENV", ENV.PRODUCTION.value))
 
 
-def generate_random_secret():
-    return "".join(random.choices("1234567890", k=6))
+def _load_jwt_secret_key() -> str:
+    """Return a strong JWT signing key.
+
+    The key must be supplied via the JWT_SECRET_KEY environment variable and be
+    high-entropy (>= 32 chars). Outside production we fall back to an ephemeral
+    cryptographically-secure key so local runs work without weakening prod.
+    """
+    key = os.getenv("JWT_SECRET_KEY")
+    if key and len(key) >= 32:
+        return key
+    if ENVIRONMENT == ENV.PRODUCTION:
+        raise RuntimeError(
+            "JWT_SECRET_KEY must be set to a high-entropy value (>= 32 chars) in production"
+        )
+    # Non-production convenience only: never a low-entropy/numeric default.
+    return secrets.token_urlsafe(48)
 
 
 class Settings:
-    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", generate_random_secret())
+    JWT_SECRET_KEY = _load_jwt_secret_key()
     CHEF_USERNAME = os.getenv("CHEF_USERNAME", "chef")
 
     JWT_VERIFY_SIGNATURE = os.getenv("JWT_VERIFY_SIGNATURE")
 
-    POSTGRES_USER: str = os.getenv("POSTGRES_USER", "admin")
-    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "password")
+    POSTGRES_USER: str = os.getenv("POSTGRES_USER", "postgres")
+    # Never ship a hardcoded credential default: require it from the environment/secret store.
+    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
     POSTGRES_SERVER: str = os.getenv("POSTGRES_SERVER", "localhost")
     POSTGRES_PORT: str = os.getenv("POSTGRES_PORT", 5432)
     POSTGRES_DB: str = os.getenv("POSTGRES_DB", "restaurant")
@@ -50,7 +65,17 @@ class Settings:
     def DATABASE_URL(self) -> str:
         if self.DB_BACKEND == "memory":
             return "sqlite://"
-        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        # Treat connection-string components as trusted config only; URL-encode
+        # user/password and coerce the port to int to prevent connection-string
+        # parameter pollution if any component is ever influenced by untrusted input.
+        from urllib.parse import quote_plus
+
+        user = quote_plus(self.POSTGRES_USER or "")
+        password = quote_plus(self.POSTGRES_PASSWORD or "")
+        return (
+            f"postgresql://{user}:{password}@"
+            f"{self.POSTGRES_SERVER}:{int(self.POSTGRES_PORT)}/{self.POSTGRES_DB}"
+        )
 
     @property
     def SERVER_URL(self) -> str:

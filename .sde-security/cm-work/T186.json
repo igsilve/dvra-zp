@@ -1,0 +1,19 @@
+{
+ "cm_id": "T186",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "toml",
+  "guidance": "Third-party dependencies are pinned to older versions in pyproject.toml (e.g. fastapi ^0.103.0, python-jose ^3.3.0). Outdated libraries may carry known CVEs; there is no automated update/scan process.",
+  "code_to_fix": "# pyproject.toml [tool.poetry.dependencies]\nfastapi = \"^0.103.0\"\npython-jose = \"^3.3.0\"\n# ... plus others pinned to older ranges; poetry.lock captures resolved versions.",
+  "required_fix": "# Upgrade to current, patched versions and add dependency scanning to CI.\n# 1) poetry update (review breaking changes) to bring fastapi/jose/etc. to latest patched releases.\n# 2) Run `pip-audit` / `safety` / Dependabot against poetry.lock in CI and fail on known vulnerabilities.",
+  "success_criteria": [
+   "Dependencies are updated to patched versions",
+   "A dependency vulnerability scanner runs in CI",
+   "Known-vulnerable versions are not shipped"
+  ],
+  "title": "Use recommended settings and the latest patches for third party libraries and software",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T186/"
+ }
+}

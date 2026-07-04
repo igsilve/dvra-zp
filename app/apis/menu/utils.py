@@ -1,14 +1,65 @@
 import base64
+import ipaddress
+import socket
+from urllib.parse import urlparse
 
 import requests
 from apis.menu import schemas
 from db.models import MenuItem, OrderItem
 from fastapi import HTTPException
 
+# Cap the fetched image size to avoid resource exhaustion.
+_MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+
+def _is_public_host(host: str) -> bool:
+    """Return True only if every resolved address for host is a public IP.
+
+    Blocks SSRF to loopback/private/link-local/reserved ranges and to hosts
+    that resolve to internal addresses.
+    """
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except socket.gaierror:
+        return False
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if (
+            ip.is_private
+            or ip.is_loopback
+            or ip.is_link_local
+            or ip.is_reserved
+            or ip.is_multicast
+            or ip.is_unspecified
+        ):
+            return False
+    return True
+
 
 def _image_url_to_base64(image_url: str):
-    response = requests.get(image_url, stream=True)
-    encoded_image = base64.b64encode(response.content).decode()
+    # SSRF defense: only allow https to a public host, keep TLS verification on,
+    # disable redirects (so a public URL cannot bounce to an internal one), and
+    # enforce a timeout + size cap.
+    parsed = urlparse(image_url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise HTTPException(status_code=400, detail="Invalid image URL")
+    if not _is_public_host(parsed.hostname):
+        raise HTTPException(status_code=400, detail="Image URL host is not allowed")
+
+    response = requests.get(
+        image_url,
+        stream=True,
+        timeout=5,
+        verify=True,
+        allow_redirects=False,
+    )
+    response.raise_for_status()
+
+    content = response.raw.read(_MAX_IMAGE_BYTES + 1, decode_content=True)
+    if len(content) > _MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=400, detail="Image too large")
+
+    encoded_image = base64.b64encode(content).decode()
 
     return encoded_image
 

@@ -10,6 +10,8 @@ from typing_extensions import Annotated
 
 router = APIRouter()
 
+MAX_PAGE_SIZE = 100
+
 
 @router.get("/orders", response_model=List[schemas.Order])
 def get_orders(
@@ -19,6 +21,10 @@ def get_orders(
     db: Session = Depends(get_db),
     auth=Depends(RolesBasedAuthChecker([UserRole.CUSTOMER])),
 ):
+    # Cap the caller-supplied page size so a single request cannot return an
+    # unbounded result set.
+    limit = min(max(limit, 1), MAX_PAGE_SIZE)
+    skip = max(skip, 0)
     orders = (
         db.query(Order)
         .filter(Order.user_id == current_user.id)

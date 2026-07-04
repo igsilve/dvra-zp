@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4443",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts must not perform weak cryptography or transmit secrets insecurely; ensure any secret handling in scripts uses secure channels and no plaintext logging.",
+  "code_to_fix": "# *.sh scripts pass DB credentials via environment (docker-compose.yml) in plaintext.",
+  "required_fix": "# Avoid embedding/echoing secrets in scripts; use a secrets manager or restricted env file (mode 600). Do not log secret values; use strong, unique credentials (see T60/T69).",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Prevent cryptographic failures (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4443/"
+ }
+}

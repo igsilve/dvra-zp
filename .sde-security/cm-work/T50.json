@@ -1,0 +1,19 @@
+{
+ "cm_id": "T50",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Objects are accessed via direct, guessable integer identifiers (order_id, menu item_id) exposed in URLs. Combined with missing ownership checks this enables enumeration/IDOR.",
+  "code_to_fix": "# app/apis/orders/services/get_order_service.py -> /orders/{order_id}\n# app/apis/menu/services/*.py -> /menu/{item_id}\n# Sequential integer IDs are used directly as the access key.",
+  "required_fix": "# Enforce authorization on every reference (primary control), and where feasible use non-sequential identifiers.\n# 1) Always scope queries to the authenticated owner (see T378).\n# 2) Consider opaque identifiers (UUIDs) for user-facing object references so IDs are not enumerable.",
+  "success_criteria": [
+   "Object access is authorized per request regardless of identifier",
+   "Sequential IDs cannot be enumerated to access others' data"
+  ],
+  "category": "CODE_FIX",
+  "title": "Use indirect object reference maps if accessing files",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T50/"
+ }
+}

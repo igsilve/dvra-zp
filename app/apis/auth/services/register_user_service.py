@@ -1,6 +1,7 @@
 from apis.auth.exceptions import UserAlreadyExistsException
 from apis.auth.schemas import UserCreate, UserRead
 from apis.auth.utils import create_user
+from apis.auth.utils.utils import WeakPasswordException
 from db.session import get_db
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
@@ -42,6 +43,11 @@ async def register_user(
         raise HTTPException(
             status_code=403,
             detail="Username or phone number already registered.",
+        )
+    except WeakPasswordException as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
         )
     except Exception:
         raise HTTPException(

@@ -9,16 +9,22 @@ RUN poetry export -f requirements.txt --output requirements.txt --without-hashes
 
 FROM python:3.10-slim-bookworm as runtime
 
-RUN apt-get update
-RUN apt-get -y install libpq-dev gcc vim sudo
+# Install only what is needed to build/run; do NOT install vim or sudo
+# (interactive/priv-escalation tools that enlarge the attack surface).
+RUN apt-get update \
+    && apt-get -y install --no-install-recommends libpq-dev gcc \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /app/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 WORKDIR /app
 
-RUN echo 'ALL ALL=(ALL) NOPASSWD: /usr/bin/find' | sudo tee /etc/sudoers.d/find_nopasswd > /dev/null
-
+# Run as a non-root least-privilege user; no passwordless sudo is granted.
 RUN useradd -m app
 RUN chown app .
 USER app
+
+# Container-level liveness signal for orchestrators.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8091/healthcheck', timeout=3).status==200 else 1)" || exit 1

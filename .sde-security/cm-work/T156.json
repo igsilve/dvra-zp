@@ -1,0 +1,19 @@
+{
+ "cm_id": "T156",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Outbound HTTPS requests are made for the menu image import (app/apis/menu/utils.py requests.get). requests validates certificates by default; ensure verification is never disabled and that redirects to untrusted hosts are controlled (also see SSRF, T1365).",
+  "code_to_fix": "# app/apis/menu/utils.py\nresponse = requests.get(image_url, stream=True)  # ensure verify is not disabled anywhere",
+  "required_fix": "# Explicitly keep TLS verification on and set timeouts; do not set verify=False.\nresponse = requests.get(image_url, stream=True, timeout=5, verify=True, allow_redirects=False)\nresponse.raise_for_status()",
+  "success_criteria": [
+   "TLS certificate verification is always enabled for outbound calls",
+   "verify=False never appears in the codebase",
+   "Outbound requests set timeouts and controlled redirects"
+  ],
+  "title": "Validate certificate and its chain of trust properly",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T156/"
+ }
+}

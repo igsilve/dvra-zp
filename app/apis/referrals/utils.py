@@ -1,4 +1,4 @@
-import random
+import secrets
 import string
 
 from db.models import User
@@ -6,9 +6,13 @@ from sqlalchemy.orm import Session
 
 
 def _generate_code() -> str:
-    """Generate an 8-character uppercase alphanumeric code."""
+    """Generate an 8-character uppercase alphanumeric code.
+
+    Uses the cryptographically-secure `secrets` module (not `random`) so the
+    referral code cannot be predicted/guessed.
+    """
     characters = string.ascii_uppercase + string.digits
-    return "".join(random.choice(characters) for _ in range(8))
+    return "".join(secrets.choice(characters) for _ in range(8))
 
 
 def get_referral_code(db: Session, db_user: User) -> str:

@@ -33,12 +33,13 @@ def get_order_status(
     delivery_data = fetch_order_status_from_delivery_service(order_id)
     status_value = delivery_data["status"]
 
-    raw_sql = f"""
-        UPDATE orders 
-        SET status = '{status_value}'
-        WHERE id = {order_id}
-    """
-    db.execute(text(raw_sql))
+    # Use bound parameters instead of f-string interpolation so untrusted values
+    # (e.g. a status returned by the external delivery service) can never alter
+    # the SQL statement (SQL injection / bind-variables control).
+    db.execute(
+        text("UPDATE orders SET status = :status WHERE id = :order_id"),
+        {"status": status_value, "order_id": order_id},
+    )
     db.commit()
 
     return OrderStatusResponse(

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4433",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts (start_app.sh, stop_app.sh, start_game.sh) and the shell command in app/apis/admin/utils.py rely on the inherited PATH; a manipulated PATH could cause unintended binaries to run.",
+  "code_to_fix": "# start_app.sh / stop_app.sh / start_game.sh invoke commands (docker compose, bash) using ambient PATH.\n# app/apis/admin/utils.py runs `df -h ...` via shell=True, resolving `df` through PATH.",
+  "required_fix": "# Set a controlled PATH at the top of each script and invoke binaries by absolute path where practical.\n#!/usr/bin/env bash\nset -euo pipefail\nexport PATH=/usr/local/bin:/usr/bin:/bin\n# In Python, avoid shell=True (see T43) so PATH-based resolution of a shell is not involved.",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Prevent path environment attacks (Bash/Shell)",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4433/"
+ }
+}

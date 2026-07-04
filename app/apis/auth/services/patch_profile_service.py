@@ -19,7 +19,10 @@ class UserRead(BaseModel):
     role: str
 
 
-class UserUpdate(BaseModel, extra=Extra.allow):
+# Reject unknown fields instead of accepting them (Extra.forbid) so a caller
+# cannot smuggle privileged attributes such as `role` or `password` (mass
+# assignment / privilege escalation).
+class UserUpdate(BaseModel, extra=Extra.forbid):
     first_name: Union[str, None] = None
     last_name: Union[str, None] = None
     phone_number: Union[str, None] = None
@@ -33,8 +36,10 @@ def patch_profile(
 ):
     db_user = get_user_by_username(db, current_user.username)
 
+    # Only assign the explicitly-declared, self-serviceable profile fields.
+    allowed_fields = {"first_name", "last_name", "phone_number"}
     for var, value in user.dict().items():
-        if value:
+        if var in allowed_fields and value:
             setattr(db_user, var, value)
 
     db.add(db_user)

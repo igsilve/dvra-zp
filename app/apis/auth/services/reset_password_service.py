@@ -1,12 +1,16 @@
 from apis.auth.utils.text_code_utils import generate_and_send_code_to_user
 from db.models import User, UserRole
 from db.session import get_db
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, Request, status
 from pydantic import BaseModel
 from rate_limiting import limiter
 from sqlalchemy.orm import Session
 
 router = APIRouter()
+
+# Generic response returned for every request, regardless of whether the user
+# exists — prevents username enumeration via message/status/timing differences.
+_GENERIC_RESPONSE = {"detail": "If the account exists, a PIN code has been sent"}
 
 
 class ResetPasswordData(BaseModel):
@@ -17,21 +21,15 @@ class ResetPasswordData(BaseModel):
     "/reset-password",
     status_code=status.HTTP_200_OK,
 )
+@limiter.limit("5/minute")
 def reset_password(
+    request: Request,
     data: ResetPasswordData,
     db: Session = Depends(get_db),
 ):
     user = db.query(User).filter(User.username == data.username).first()
-    if not user:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid username",
-        )
-    if user.role != UserRole.CUSTOMER:
-        raise HTTPException(
-            status_code=400,
-            detail="Only customers can reset their password through this feature",
-        )
-
-    generate_and_send_code_to_user(user, db)
-    return {"detail": "PIN code sent to your phone number"}
+    # Only issue a code for eligible accounts, but never disclose eligibility
+    # or existence to the caller — always return the same generic response.
+    if user and user.role == UserRole.CUSTOMER:
+        generate_and_send_code_to_user(user, db)
+    return _GENERIC_RESPONSE

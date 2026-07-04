@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4436",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts operate in the working directory without restricting file/dir permissions; ensure scripts do not create world-writable files or read from untrusted locations.",
+  "code_to_fix": "# start_app.sh / stop_app.sh / start_game.sh perform docker operations relative to the repo directory.",
+  "required_fix": "# Set a strict umask and validate any paths used.\n#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Do not write to shared/world-writable directories; quote all path variables (\"$var\").",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Protect directory writing and reading (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4436/"
+ }
+}

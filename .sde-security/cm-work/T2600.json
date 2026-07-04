@@ -1,0 +1,19 @@
+{
+ "cm_id": "T2600",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "List endpoints (menu, orders) return unbounded result sets with no pagination or size limit, enabling resource-exhaustion / excessive data exposure.",
+  "code_to_fix": "# app/apis/menu/services/get_menu_service.py and app/apis/orders/services/get_orders_service.py\n# db.query(...).all() with no limit/offset.",
+  "required_fix": "# Add pagination with a bounded maximum page size.\nMAX_PAGE = 100\n@router.get(\"/menu\")\ndef get_menu(limit: int = 50, offset: int = 0, db=Depends(get_db)):\n    limit = min(max(limit, 1), MAX_PAGE)\n    return db.query(MenuItem).offset(offset).limit(limit).all()",
+  "success_criteria": [
+   "List endpoints enforce a maximum result-set size",
+   "Pagination parameters are validated and capped"
+  ],
+  "category": "CODE_FIX",
+  "title": "Control the result set size returned by a query",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2600/"
+ }
+}

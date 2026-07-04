@@ -1,0 +1,19 @@
+{
+ "cm_id": "T2602",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The application performs no structured security/audit logging of authentication, authorization, or data-modification events (only ad-hoc print statements exist, e.g. app/apis/auth/utils/utils.py send_code_to_phone_number). Key database/server activities are not logged.",
+  "code_to_fix": "# No logging configuration exists (no logging setup in app/main.py / app/init_app.py).\n# Sensitive actions (login, role change, password reset, order creation) are not audited.",
+  "required_fix": "# Configure structured logging and emit audit events for security-relevant actions (without logging secrets).\nimport logging\nlogger = logging.getLogger(\"audit\")\n# On login/role-change/reset: logger.info(\"auth_event\", extra={\"user\": username, \"action\": ..., \"ip\": ...})\n# Never log passwords, tokens, or OTP values.",
+  "success_criteria": [
+   "Security-relevant events are logged with metadata (who/what/when)",
+   "Secrets/OTPs/tokens are never written to logs",
+   "Logs support later review and alerting"
+  ],
+  "title": "Log typical database and server activities and related metadata",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2602/"
+ }
+}

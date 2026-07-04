@@ -24,10 +24,15 @@ def update_profile(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Session = Depends(get_db),
 ):
-    db_user = get_user_by_username(db, user.username)
+    # Object-level authorization: a user may only update THEIR OWN profile.
+    # Never trust the username from the request body to select the target row.
+    db_user = get_user_by_username(db, current_user.username)
 
+    # Only mutate an explicit allow-list of self-serviceable fields so callers
+    # cannot escalate privileges (e.g. role) or overwrite another account.
+    allowed_fields = {"first_name", "last_name", "phone_number"}
     for var, value in user.dict().items():
-        if value:
+        if var in allowed_fields and value:
             setattr(db_user, var, value)
 
     db.add(db_user)

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4746",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "dockerfile",
+  "guidance": "The container image is not hardened: it installs unnecessary tools (vim, sudo, gcc), grants passwordless sudo for find, and the compose service runs privileged with SYS_ADMIN. These weaken image security.",
+  "code_to_fix": "# Dockerfile\nRUN apt-get -y install libpq-dev gcc vim sudo\nRUN echo 'ALL ALL=(ALL) NOPASSWD: /usr/bin/find' | sudo tee /etc/sudoers.d/find_nopasswd\n# docker-compose.yml: privileged: true ; cap_add: [SYS_ADMIN]",
+  "required_fix": "# Minimize the image and drop privileges.\n# - Do not install vim/sudo; install only runtime build deps and remove them after (multi-stage already present).\n# - Remove the passwordless-sudo line entirely.\n# - Run as the non-root `app` user (already created) and pin base image by digest.\n# - In docker-compose.yml remove `privileged: true` and `cap_add: [SYS_ADMIN]`.",
+  "success_criteria": [
+   "Image contains no unnecessary tools (vim/sudo/compilers in runtime)",
+   "No passwordless sudo",
+   "Container runs as non-root without privileged/extra capabilities"
+  ],
+  "title": "Ensure container images are secure",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4746/"
+ }
+}

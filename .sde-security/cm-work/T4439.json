@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4439",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts must not embed credentials or bypass authentication. The compose/scripts pass DB credentials via environment; ensure no secrets are hardcoded in scripts.",
+  "code_to_fix": "# start_app.sh runs docker compose which reads POSTGRES_* from docker-compose.yml (default admin/password).",
+  "required_fix": "# Never hardcode credentials in scripts; source them from a protected secret store/env file with restricted permissions and strong values (see T69/T76).",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Prevent authentication attacks (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4439/"
+ }
+}

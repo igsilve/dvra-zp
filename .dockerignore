@@ -1,0 +1,25 @@
+# Reduce build context / image attack surface: keep secrets, VCS, tests,
+# generated security artifacts and local tooling out of the image.
+.git
+.gitignore
+.github
+.env
+*.env
+.venv
+venv
+__pycache__
+*.pyc
+tests
+app/tests
+images
+skills
+.sde-security
+.sde-handoff.json
+.sde-apply-handoff.json
+AGENTS.md
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+LICENSE
+postgres_data

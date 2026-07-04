@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Union
 
@@ -11,6 +12,31 @@ SECRET_KEY = Settings.JWT_SECRET_KEY
 ALGORITHM = "HS256"
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+class WeakPasswordException(Exception):
+    """Raised when a password does not meet the shared strength policy."""
+
+
+def validate_password_policy(password: str) -> None:
+    """Single shared password-strength policy for ALL account types.
+
+    System/service (server-to-server) accounts must meet at least the same
+    baseline as end users; callers must never relax this policy. Raises
+    WeakPasswordException when the password is non-compliant.
+    """
+    if password is None or len(password) < 12:
+        raise WeakPasswordException("Password must be at least 12 characters long")
+    checks = [
+        any(c.islower() for c in password),
+        any(c.isupper() for c in password),
+        any(c.isdigit() for c in password),
+        any(not c.isalnum() for c in password),
+    ]
+    if sum(checks) < 3:
+        raise WeakPasswordException(
+            "Password must include at least three of: lowercase, uppercase, digit, symbol"
+        )
 
 
 def verify_password(plain_password, hashed_password):
@@ -67,6 +93,10 @@ def create_user(
     if get_user_by_phone_number(db, phone_number) or get_user_by_username(db, username):
         raise UserAlreadyExistsException()
 
+    # Enforce the shared strong-password policy for every account, including
+    # server-to-server/system accounts (never weaker than end-user rules).
+    validate_password_policy(password)
+
     hashed_password = get_password_hash(password)
     db_user = User(
         username=username,
@@ -116,11 +146,15 @@ def update_user(db, username: str, user):
 
 def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None):
     to_encode = data.copy()
+    now = datetime.now(timezone.utc)
     if expires_delta:
-        expire = datetime.now(timezone.utc) + expires_delta
+        expire = now + expires_delta
     else:
-        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
-    to_encode.update({"exp": expire})
+        expire = now + timedelta(minutes=15)
+    # Add a unique token id (jti) and issued-at (iat) so tokens are individually
+    # identifiable/rotatable and a fresh token can be required after any
+    # authentication or privilege change.
+    to_encode.update({"exp": expire, "iat": now, "jti": str(uuid.uuid4())})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
 

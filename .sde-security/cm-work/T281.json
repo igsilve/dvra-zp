@@ -1,0 +1,20 @@
+{
+ "cm_id": "T281",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "JWT access tokens are validated without signature verification (app/apis/auth/utils/jwt_auth.py VERIFY_SIGNATURE=False), so forged/altered tokens are accepted. Tokens also carry no audience/issuer checks.",
+  "code_to_fix": "# app/apis/auth/utils/jwt_auth.py\nVERIFY_SIGNATURE = False\npayload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={\"verify_signature\": VERIFY_SIGNATURE})",
+  "required_fix": "# Always verify the signature and expiration; validate issuer/audience.\npayload = jwt.decode(\n    token, SECRET_KEY, algorithms=[ALGORITHM],\n    options={\"verify_signature\": True, \"verify_exp\": True, \"require\": [\"exp\", \"sub\"]},\n)\n# Store the signing key in a strong secret (see T284/T60), never a default.",
+  "success_criteria": [
+   "Access tokens are rejected if the signature is invalid",
+   "Expiration is enforced on every request",
+   "Required claims (sub, exp) are validated"
+  ],
+  "category": "CODE_FIX",
+  "title": "Follow best practices when handling access tokens (API tokens)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T281/"
+ }
+}

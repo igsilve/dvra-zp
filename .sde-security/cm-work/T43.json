@@ -1,0 +1,19 @@
+{
+ "cm_id": "T43",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "app/apis/admin/utils.py builds an OS command by concatenating a user-controlled string and runs it with shell=True, enabling OS command injection. The disk-stats endpoint (app/apis/admin/services/get_disk_stats_service.py) passes the request 'parameters' value straight into this function.",
+  "code_to_fix": "# app/apis/admin/utils.py\ndef get_disk_usage(parameters: str):\n    command = \"df -h \" + parameters\n    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)\n    return result.stdout.strip().decode()",
+  "required_fix": "# Never build a shell command from user input. Use an argument list, no shell, and validate/whitelist inputs.\nimport subprocess, shlex\n\ndef get_disk_usage(parameters: str = \"\"):\n    args = [\"df\", \"-h\"]\n    # Only allow explicit, validated path arguments (no shell metacharacters).\n    for tok in shlex.split(parameters):\n        if not tok.startswith(\"-\") and \"/\" in tok and \";\" not in tok:\n            args.append(tok)\n    result = subprocess.run(args, capture_output=True, shell=False, timeout=5)\n    return result.stdout.strip().decode()\n# Prefer removing user-supplied parameters entirely, or use shutil.disk_usage() instead of shelling out.",
+  "success_criteria": [
+   "No subprocess call uses shell=True with user input",
+   "Commands are passed as argument lists",
+   "User input is validated/whitelisted or eliminated"
+  ],
+  "title": "Avoid unsafe operating system interaction",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T43/"
+ }
+}

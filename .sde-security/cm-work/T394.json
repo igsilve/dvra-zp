@@ -1,0 +1,19 @@
+{
+ "cm_id": "T394",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The password-reset OTP is a 4-digit numeric code (app/apis/auth/utils/text_code_utils.py), giving only 10,000 possibilities, with no attempt limit on the verify endpoint (app/apis/auth/services/reset_password_new_password_service.py), making it brute-forceable within the 15-minute window.",
+  "code_to_fix": "# app/apis/auth/utils/text_code_utils.py\nuser.reset_password_code = \"\".join([str(secrets.randbelow(10)) for _ in range(4)])  # 4 digits\n# reset_password_new_password_service.py compares the code with no attempt counter.",
+  "required_fix": "# Use a longer high-entropy code, hash it at rest, cap verification attempts, and invalidate on too many failures.\nimport secrets\ncode = \"\".join(secrets.choice(\"0123456789\") for _ in range(8))  # >= 8 digits (or alphanumeric)\nuser.reset_password_code = get_password_hash(code)  # store a hash, not plaintext\n# In verify: increment a failure counter; after N failures invalidate the code.",
+  "success_criteria": [
+   "OTP has sufficient entropy (>= 8 digits or alphanumeric)",
+   "Verification attempts are rate-limited/capped",
+   "OTP is stored hashed and single-use with short expiry"
+  ],
+  "title": "Secure one-time passwords (OTP)",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T394/"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "CT435",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "(Custom countermeasure) Same intent as bind-variables-in-SQL: ensure all database interaction uses parameter binding. The codebase uses SQLAlchemy ORM (parameterized) throughout; keep it that way and avoid dynamic SQL construction.",
+  "code_to_fix": "# app/apis/*/**.py and app/db/*.py -- SQLAlchemy ORM query/filter calls (already parameterized).",
+  "required_fix": "# Continue using ORM/bound parameters; for any raw SQL use sqlalchemy.text() with :named bindings and never string interpolation of user input.",
+  "success_criteria": [
+   "All queries are parameterized (ORM or bound params)",
+   "No dynamically concatenated SQL with user input"
+  ],
+  "category": "CODE_FIX",
+  "title": "Bind variables in SQL statements - Oleg Test",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-CT435/"
+ }
+}

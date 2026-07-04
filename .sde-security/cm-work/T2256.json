@@ -1,0 +1,19 @@
+{
+ "cm_id": "T2256",
+ "category": "INFRA",
+ "library_sourced": false,
+ "content_fields": {
+  "title": "Authenticate and log all access to registries containing sensitive or proprietary images",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2256/",
+  "doc_only": true,
+  "guidance": "Authenticate and log all access to registries containing sensitive or proprietary container images.",
+  "why_not_code_fixable": {
+   "searched": "Dockerfile, docker-compose.yml, chart/",
+   "found": "Images are built locally from the public python:3.10 base (Dockerfile); no private registry is configured",
+   "missing": "No private image registry, registry authentication, or registry access logging is defined in the repository",
+   "conclusion": "Securing a container image registry (auth, access logging, RBAC) is an infrastructure/platform concern external to the application code"
+  },
+  "recommended_action": "If storing images in a registry, use a private registry with authentication, disable anonymous access, apply RBAC, and enable access logging/audit; sign and verify images."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T295",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Confidential data is stored without encryption/adequate protection: the password-reset code is stored in plaintext (app/db/models.py User.reset_password_code) and PII (phone numbers, names) is stored in cleartext columns.",
+  "code_to_fix": "# app/db/models.py\nreset_password_code = Column(String, nullable=True)  # plaintext OTP\nphone_number = Column(String, unique=True, index=True)  # cleartext PII",
+  "required_fix": "# Store the reset code as a salted hash (compare hashes on verify); protect PII at rest.\nreset_password_code = Column(String, nullable=True)  # store get_password_hash(code)\n# Apply DB-level encryption / access control for PII columns and restrict DB account privileges (see T19).",
+  "success_criteria": [
+   "Reset codes/secrets are stored hashed, never plaintext",
+   "PII at rest is access-controlled/encrypted",
+   "No confidential values are persisted in cleartext without controls"
+  ],
+  "title": "Avoid storing unencrypted confidential data without access control mechanisms",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T295/"
+ }
+}

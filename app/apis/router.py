@@ -11,9 +11,12 @@ from fastapi import APIRouter
 
 api_router = APIRouter()
 api_router.include_router(healthcheck_router, prefix="", tags=["healthcheck"])
-api_router.include_router(
-    debug_router, prefix="", tags=["debug"], include_in_schema=False
-)
+# The debug endpoint leaks environment variables, sys.path and cwd; only expose
+# it in an explicit non-production DEVELOPMENT environment, never in prod.
+if ENVIRONMENT == ENV.DEVELOPMENT:
+    api_router.include_router(
+        debug_router, prefix="", tags=["debug"], include_in_schema=False
+    )
 api_router.include_router(menu_router, prefix="", tags=["menu"])
 api_router.include_router(orders_router, prefix="", tags=["orders"])
 api_router.include_router(auth_router, prefix="", tags=["auth"])

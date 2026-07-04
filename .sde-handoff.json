@@ -1,0 +1,599 @@
+{
+  "source_skill": "setup-security-plan-from-repo",
+  "repository_path": "/Users/isilveira/dvra-zp",
+  "project_id": 31954,
+  "project_name": "dvra-zp",
+  "business_unit_id": 1306,
+  "application_id": 9234,
+  "risk_policy_id": "159",
+  "agents_md": "/Users/isilveira/dvra-zp/AGENTS.md",
+  "skill_files": [
+    "/Users/isilveira/dvra-zp/skills/injection/CT435-bind-variables-in-sql-statements-oleg-test/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T2-secure-the-password-reset-mechanism/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/database-security/T19-restrict-application-s-access-to-database/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T20-generate-unique-session-ids-and-reset-old-ids-after-authenti/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/cryptography/T21-ensure-all-data-in-transit-is-encrypted-using-a-secure-tls-c/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T35-fine-tune-http-server-settings/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/injection/T38-bind-variables-in-sql-statements/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/injection/T43-avoid-unsafe-operating-system-interaction/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T49-disable-and-remove-debug-capabilities-and-code-data-and-prep/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authorization/T50-use-indirect-object-reference-maps-if-accessing-files/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/cryptography/T59-use-standard-libraries-for-cryptography/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/cryptography/T60-use-correct-and-approved-cryptographic-algorithms-parameters/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T69-strong-password-requirements-for-server-to-server-system-acc/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T70-implement-account-lockout-or-authentication-throttling-for-s/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/secrets-management/T76-do-not-hardcode-passwords/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/cryptography/T151-use-cryptographically-secure-random-numbers/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/cryptography/T156-validate-certificate-and-its-chain-of-trust-properly/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authorization/T184-perform-authorization-checks-on-restful-web-services/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/dependency-management/T186-use-recommended-settings-and-the-latest-patches-for-third-pa/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/secrets-management/T214-protect-confidential-files-on-operating-system-or-server/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T281-follow-best-practices-when-handling-access-tokens-api-tokens/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T284-generate-secure-access-tokens-api-tokens/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/secrets-management/T295-avoid-storing-unencrypted-confidential-data-without-access-c/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T338-control-access-to-resources-through-user-authentication-and/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T374-offload-http-request-handling-to-dedicated-modules/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authorization/T378-authorize-every-request-for-data-objects/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T394-secure-one-time-passwords-otp/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T536-restrict-the-size-of-incoming-messages-in-services/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T558-authenticate-all-other-components-before-any-network-communi/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T573-prevent-uddi-ebxml-spoofing/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T1362-perform-message-throttling-in-web-apis/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T1365-mitigate-server-side-request-forgery/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authentication/T1919-use-json-web-token-jwt-securely/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/api-security/T2139-prevent-information-exposure-through-apis/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/container-security/T2256-authenticate-and-log-all-access-to-registries-containing-sen/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authorization/T2598-implement-query-level-access-control/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/injection/T2599-protect-against-connection-string-parameter-pollution/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/authorization/T2600-control-the-result-set-size-returned-by-a-query/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/database-security/T2602-log-typical-database-and-server-activities-and-related-metad/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4433-prevent-path-environment-attacks-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4434-prevent-injection-attacks-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4435-prevent-path-traversal-and-file-path-manipulation-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4436-protect-directory-writing-and-reading-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4437-prevent-input-file-attacks-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4438-prevent-file-upload-vulnerabilities-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4439-prevent-authentication-attacks-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4440-enforce-access-controls-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4441-prevent-attacks-related-to-environmental-vulnerabilities-bas/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4442-manage-and-protect-script-processes-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/shell-security/T4443-prevent-cryptographic-failures-bash-shell/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/container-security/T4746-ensure-container-images-are-secure/SKILL.md",
+    "/Users/isilveira/dvra-zp/skills/container-security/T4751-reduce-the-attack-surface-of-container-images/SKILL.md"
+  ],
+  "total_countermeasures": 67,
+  "code_fix_count": 47,
+  "documentation_count": 5,
+  "process_count": 15,
+  "git_enabled": true,
+  "security_branch": "security-hardening/dvra-zp-20260704",
+  "ai_backup_archive": null,
+  "library_sourced_cms": [
+    {
+      "cm_id": "T2",
+      "amendment_id": "TA8478",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T19",
+      "amendment_id": "TA8571",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T21",
+      "amendment_id": "TA8620",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T49",
+      "amendment_id": "TA8625",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T59",
+      "amendment_id": "TA8547",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T69",
+      "amendment_id": "TA8615",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T76",
+      "amendment_id": "TA8509",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T1365",
+      "amendment_id": "TA8521",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T4434",
+      "amendment_id": "TA8524",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T4435",
+      "amendment_id": "TA8554",
+      "matched_technology": "Python"
+    },
+    {
+      "cm_id": "T4438",
+      "amendment_id": "TA8520",
+      "matched_technology": "Python"
+    }
+  ],
+  "library_lookup_audit": [
+    {
+      "cm_id": "CT435",
+      "endpoint": "library/tasks/CT435/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2",
+      "endpoint": "library/tasks/T2/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8478"
+    },
+    {
+      "cm_id": "T19",
+      "endpoint": "library/tasks/T19/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8571"
+    },
+    {
+      "cm_id": "T20",
+      "endpoint": "library/tasks/T20/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T21",
+      "endpoint": "library/tasks/T21/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8620"
+    },
+    {
+      "cm_id": "T35",
+      "endpoint": "library/tasks/T35/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T38",
+      "endpoint": "library/tasks/T38/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T43",
+      "endpoint": "library/tasks/T43/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T49",
+      "endpoint": "library/tasks/T49/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8625"
+    },
+    {
+      "cm_id": "T50",
+      "endpoint": "library/tasks/T50/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T59",
+      "endpoint": "library/tasks/T59/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8547"
+    },
+    {
+      "cm_id": "T60",
+      "endpoint": "library/tasks/T60/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T69",
+      "endpoint": "library/tasks/T69/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8615"
+    },
+    {
+      "cm_id": "T70",
+      "endpoint": "library/tasks/T70/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T76",
+      "endpoint": "library/tasks/T76/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": "TA8509"
+    },
+    {
+      "cm_id": "T151",
+      "endpoint": "library/tasks/T151/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T156",
+      "endpoint": "library/tasks/T156/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T184",
+      "endpoint": "library/tasks/T184/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T186",
+      "endpoint": "library/tasks/T186/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T214",
+      "endpoint": "library/tasks/T214/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T281",
+      "endpoint": "library/tasks/T281/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T284",
+      "endpoint": "library/tasks/T284/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T295",
+      "endpoint": "library/tasks/T295/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T338",
+      "endpoint": "library/tasks/T338/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T374",
+      "endpoint": "library/tasks/T374/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:10.899500-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T378",
+      "endpoint": "library/tasks/T378/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T394",
+      "endpoint": "library/tasks/T394/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T536",
+      "endpoint": "library/tasks/T536/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T558",
+      "endpoint": "library/tasks/T558/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T573",
+      "endpoint": "library/tasks/T573/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T1362",
+      "endpoint": "library/tasks/T1362/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T1365",
+      "endpoint": "library/tasks/T1365/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": "TA8521"
+    },
+    {
+      "cm_id": "T1919",
+      "endpoint": "library/tasks/T1919/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2139",
+      "endpoint": "library/tasks/T2139/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2256",
+      "endpoint": "library/tasks/T2256/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2598",
+      "endpoint": "library/tasks/T2598/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2599",
+      "endpoint": "library/tasks/T2599/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2600",
+      "endpoint": "library/tasks/T2600/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T2602",
+      "endpoint": "library/tasks/T2602/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4433",
+      "endpoint": "library/tasks/T4433/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4434",
+      "endpoint": "library/tasks/T4434/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": "TA8524"
+    },
+    {
+      "cm_id": "T4435",
+      "endpoint": "library/tasks/T4435/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": "TA8554"
+    },
+    {
+      "cm_id": "T4436",
+      "endpoint": "library/tasks/T4436/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4437",
+      "endpoint": "library/tasks/T4437/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4438",
+      "endpoint": "library/tasks/T4438/amendments/",
+      "http_status": 200,
+      "result": "LIBRARY_SOURCED",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": "TA8520"
+    },
+    {
+      "cm_id": "T4439",
+      "endpoint": "library/tasks/T4439/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4440",
+      "endpoint": "library/tasks/T4440/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4441",
+      "endpoint": "library/tasks/T4441/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4442",
+      "endpoint": "library/tasks/T4442/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4443",
+      "endpoint": "library/tasks/T4443/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:40.441816-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4746",
+      "endpoint": "library/tasks/T4746/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:59.196268-04:00",
+      "amendment_id": null
+    },
+    {
+      "cm_id": "T4751",
+      "endpoint": "library/tasks/T4751/amendments/",
+      "http_status": 200,
+      "result": "TEMPLATE_NO_MATCH",
+      "retry_count": 0,
+      "queried_at": "2026-07-04T14:25:59.196268-04:00",
+      "amendment_id": null
+    }
+  ],
+  "created_at": "2026-07-04T14:36:58.774799-04:00"
+}

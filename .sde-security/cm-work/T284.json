@@ -1,0 +1,20 @@
+{
+ "cm_id": "T284",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "The JWT signing key defaults to a 6-digit numeric secret (app/config.py generate_random_secret), which is trivially brute-forced, and the algorithm is fixed HS256. Tokens are therefore forgeable.",
+  "code_to_fix": "# app/config.py\ndef generate_random_secret():\n    return \"\".join(random.choices(\"1234567890\", k=6))\nJWT_SECRET_KEY = os.getenv(\"JWT_SECRET_KEY\", generate_random_secret())",
+  "required_fix": "# Require a strong, externally-provided secret; fail fast if missing. Use a high-entropy key.\nimport secrets\nJWT_SECRET_KEY = os.getenv(\"JWT_SECRET_KEY\")\nif not JWT_SECRET_KEY or len(JWT_SECRET_KEY) < 32:\n    raise RuntimeError(\"JWT_SECRET_KEY must be set to a >=32-char high-entropy value\")\n# For local/dev only: secrets.token_urlsafe(48). Never a 6-digit numeric default.",
+  "success_criteria": [
+   "Signing key is >=256 bits of entropy and externally supplied",
+   "Application refuses to start with a weak/missing key",
+   "No numeric/default secret remains in source"
+  ],
+  "category": "CODE_FIX",
+  "title": "Generate secure access tokens (API tokens)",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T284/"
+ }
+}

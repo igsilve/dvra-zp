@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4441",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts trust the ambient environment (env vars, locale, IFS). Harden the environment to prevent injection via environment variables.",
+  "code_to_fix": "# *.sh scripts do not reset IFS or sanitize environment before running docker/bash commands.",
+  "required_fix": "# Harden the shell environment.\n#!/usr/bin/env bash\nset -euo pipefail\nIFS=$'\\n\\t'\n# Explicitly set required env vars; do not rely on caller-provided values for security decisions.",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Prevent attacks related to environmental vulnerabilities (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4441/"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T2139",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "APIs leak sensitive information: the /debug endpoint exposes secrets via env vars, and /healthcheck advertises framework/version (app/apis/healthcheck/service.py sets X-Powered-By). Error handling should also avoid leaking internals.",
+  "code_to_fix": "# app/apis/healthcheck/service.py\nresponse.headers[\"X-Powered-By\"] = \"Python 3.10, FastAPI ^0.103.0\"\n# app/apis/debug/services/get_debug_info_service.py -> returns env/paths (see T49).",
+  "required_fix": "# Remove version-disclosure headers and info-leaking endpoints; return generic error messages.\n# Delete the X-Powered-By header; remove the debug endpoint (T49); ensure exception handlers return generic messages without stack traces or internal detail.",
+  "success_criteria": [
+   "No version/technology disclosure headers",
+   "No endpoint returns secrets/internal state",
+   "Error responses are generic (no stack traces/internals)"
+  ],
+  "title": "Prevent information exposure through APIs",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2139/"
+ }
+}

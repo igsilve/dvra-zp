@@ -1,0 +1,20 @@
+{
+ "cm_id": "T184",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "RESTful endpoints lack proper authorization. app/apis/users/services/update_user_role_service.py lets ANY authenticated user change another user's role (only blocks assigning CHEF), and app/apis/orders/services/get_order_service.py returns any order by id.",
+  "code_to_fix": "# app/apis/users/services/update_user_role_service.py\n@router.put(\"/users/update_role\")\nasync def update_user_role(user: UserRoleUpdate, current_user=Depends(get_current_user), db=Depends(get_db)):\n    if user.role == models.UserRole.CHEF.value:\n        raise HTTPException(401, \"Only Chef is authorized to add Chef role!\")\n    db_user = update_user(db, user.username, user)  # any user can escalate others to Employee",
+  "required_fix": "# Restrict role management to CHEF and validate the actor's privilege.\n@router.put(\"/users/update_role\")\nasync def update_user_role(user, current_user=Depends(get_current_user), db=Depends(get_db),\n                           auth=Depends(RolesBasedAuthChecker([UserRole.CHEF]))):\n    db_user = update_user(db, user.username, user)\n    return db_user",
+  "success_criteria": [
+   "Role changes are restricted to authorized administrators (Chef)",
+   "Every RESTful route enforces an explicit authorization check",
+   "Privilege escalation via role update is not possible"
+  ],
+  "category": "CODE_FIX",
+  "title": "Perform authorization checks on RESTful web services",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T184/"
+ }
+}

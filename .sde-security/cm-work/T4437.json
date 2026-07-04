@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4437",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Shell scripts should not process untrusted input files or unquoted filenames; current scripts are simple but must quote variables and avoid globbing on untrusted data.",
+  "code_to_fix": "# *.sh scripts use command invocations; ensure any file arguments are quoted and validated.",
+  "required_fix": "# Quote every variable and validate file inputs.\n#!/usr/bin/env bash\nset -euo pipefail\n# Use \"$file\" (quoted); reject filenames containing shell metacharacters or path traversal (..).",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Prevent input file attacks (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4437/"
+ }
+}

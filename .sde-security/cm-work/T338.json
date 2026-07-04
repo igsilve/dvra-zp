@@ -1,0 +1,20 @@
+{
+ "cm_id": "T338",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Authentication/authorization is enforced inconsistently. app/apis/auth/utils/roles_based_auth_checker.py provides RBAC, but several endpoints omit ownership checks (see T378) and update_user_role allows any authenticated user to change roles (see T184).",
+  "code_to_fix": "# app/apis/auth/utils/roles_based_auth_checker.py enforces role membership only.\n# Endpoints such as get_order and update_user_role do not verify the requester owns/\u011b may act on the target object.",
+  "required_fix": "# Enforce both authentication AND per-object authorization on every protected route.\n# Centralize checks: require get_current_user, then verify the resource belongs to (or is permitted for) current_user before returning/modifying it.\nif resource.user_id != current_user.id and current_user.role != UserRole.CHEF:\n    raise HTTPException(status_code=403, detail=\"Forbidden\")",
+  "success_criteria": [
+   "Every protected endpoint authenticates the caller",
+   "Object-level authorization is enforced before access",
+   "Privilege checks cannot be bypassed by unaffected roles"
+  ],
+  "category": "CODE_FIX",
+  "title": "Control access to resources through user authentication and authorization",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T338/"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T374",
+ "category": "INFRA",
+ "library_sourced": false,
+ "content_fields": {
+  "title": "Offload HTTP request handling to dedicated modules",
+  "priority": 7,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T374/",
+  "doc_only": true,
+  "guidance": "Offload HTTP request handling to dedicated modules / a hardened front-end (reverse proxy) to protect the application server from malformed/abusive requests.",
+  "why_not_code_fixable": {
+   "searched": "docker-compose.yml, Dockerfile, app/init_app.py, app/main.py",
+   "found": "uvicorn serves the app directly on port 8091 (docker-compose.yml); no proxy/gateway service is defined",
+   "missing": "No reverse proxy, API gateway, or dedicated request-handling module is present in the repository",
+   "conclusion": "Fronting the app with a dedicated HTTP handler (reverse proxy / gateway) is a deployment/infrastructure change, not an in-code fix"
+  },
+  "recommended_action": "Deploy a reverse proxy or API gateway (nginx/traefik/cloud gateway) in front of uvicorn to handle connection management, request filtering, timeouts, and buffering; keep application-level limits (see T35/T536) as defense in depth."
+ }
+}

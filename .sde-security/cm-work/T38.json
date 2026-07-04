@@ -1,0 +1,20 @@
+{
+ "cm_id": "T38",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Database access is performed exclusively through SQLAlchemy ORM with parameter binding (app/apis/**/*.py use db.query(Model).filter(Model.col == value)). No raw string-concatenated SQL was found. Maintain parameterized/ORM access and never build SQL from untrusted input.",
+  "code_to_fix": "# app/apis/*/**.py -- ORM filters are already parameterized, e.g.:\n# db.query(User).filter(User.username == username).first()",
+  "required_fix": "# Keep all DB access parameterized. If raw SQL is ever needed, use bound parameters:\nfrom sqlalchemy import text\ndb.execute(text(\"SELECT * FROM users WHERE username = :u\"), {\"u\": username})\n# Never build SQL via f-strings/concatenation with user input.",
+  "success_criteria": [
+   "All SQL uses bound parameters or the ORM",
+   "No user input is concatenated into SQL text",
+   "Any raw SQL uses :named bind parameters"
+  ],
+  "category": "CODE_FIX",
+  "title": "Bind variables in SQL statements",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T38/"
+ }
+}

@@ -1,0 +1,528 @@
+{
+  "records": [
+    {
+      "id": "T2",
+      "full_id": "31954-T2",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/services/reset_password_service.py",
+        "app/apis/auth/services/reset_password_new_password_service.py",
+        "app/apis/auth/utils/text_code_utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T20",
+      "full_id": "31954-T20",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T69",
+      "full_id": "31954-T69",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/utils.py",
+        "app/apis/auth/services/register_user_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T70",
+      "full_id": "31954-T70",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/services/get_token_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T281",
+      "full_id": "31954-T281",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/jwt_auth.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T284",
+      "full_id": "31954-T284",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/config.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T338",
+      "full_id": "31954-T338",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_order_service.py",
+        "app/apis/users/services/update_user_role_service.py",
+        "app/apis/auth/services/update_profile_service.py",
+        "app/apis/auth/services/patch_profile_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T394",
+      "full_id": "31954-T394",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/text_code_utils.py",
+        "app/apis/auth/services/reset_password_new_password_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T558",
+      "full_id": "31954-T558",
+      "status": "Documented",
+      "category": "INFRA",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T1919",
+      "full_id": "31954-T1919",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/jwt_auth.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T50",
+      "full_id": "31954-T50",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_order_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T184",
+      "full_id": "31954-T184",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/users/services/update_user_role_service.py",
+        "app/apis/orders/services/get_orders_for_delivery_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T378",
+      "full_id": "31954-T378",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_order_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2598",
+      "full_id": "31954-T2598",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_orders_service.py",
+        "app/apis/orders/services/get_orders_for_delivery_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2600",
+      "full_id": "31954-T2600",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/menu/services/get_menu_service.py",
+        "app/apis/orders/services/get_orders_service.py",
+        "app/apis/orders/services/get_orders_for_delivery_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "CT435",
+      "full_id": "31954-CT435",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_order_status.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T38",
+      "full_id": "31954-T38",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/orders/services/get_order_status.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T43",
+      "full_id": "31954-T43",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/admin/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2599",
+      "full_id": "31954-T2599",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/config.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T21",
+      "full_id": "31954-T21",
+      "status": "Documented",
+      "category": "INFRA",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T59",
+      "full_id": "31954-T59",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/referrals/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T60",
+      "full_id": "31954-T60",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/config.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T151",
+      "full_id": "31954-T151",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/config.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T156",
+      "full_id": "31954-T156",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/menu/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T76",
+      "full_id": "31954-T76",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/init.py",
+        "app/config.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T214",
+      "full_id": "31954-T214",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T295",
+      "full_id": "31954-T295",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/utils/text_code_utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4433",
+      "full_id": "31954-T4433",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "start_app.sh",
+        "start_game.sh",
+        "stop_app.sh"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4434",
+      "full_id": "31954-T4434",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "start_app.sh"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4435",
+      "full_id": "31954-T4435",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4436",
+      "full_id": "31954-T4436",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "start_app.sh"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4437",
+      "full_id": "31954-T4437",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4438",
+      "full_id": "31954-T4438",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4439",
+      "full_id": "31954-T4439",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4440",
+      "full_id": "31954-T4440",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "start_app.sh",
+        "start_game.sh",
+        "stop_app.sh"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4441",
+      "full_id": "31954-T4441",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "start_app.sh",
+        "start_game.sh",
+        "stop_app.sh"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4442",
+      "full_id": "31954-T4442",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4443",
+      "full_id": "31954-T4443",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2256",
+      "full_id": "31954-T2256",
+      "status": "Documented",
+      "category": "INFRA",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4746",
+      "full_id": "31954-T4746",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "Dockerfile"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T4751",
+      "full_id": "31954-T4751",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "Dockerfile",
+        ".dockerignore"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T35",
+      "full_id": "31954-T35",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/init_app.py",
+        "docker-compose.yml"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T49",
+      "full_id": "31954-T49",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/router.py",
+        "app/apis/debug/services/get_debug_info_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T374",
+      "full_id": "31954-T374",
+      "status": "Documented",
+      "category": "INFRA",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T536",
+      "full_id": "31954-T536",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/init_app.py",
+        "app/apis/menu/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T573",
+      "full_id": "31954-T573",
+      "status": "Documented",
+      "category": "INFRA",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T1362",
+      "full_id": "31954-T1362",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/auth/services/get_token_service.py",
+        "app/apis/auth/services/reset_password_service.py",
+        "app/apis/auth/services/reset_password_new_password_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T1365",
+      "full_id": "31954-T1365",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/menu/utils.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2139",
+      "full_id": "31954-T2139",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/apis/healthcheck/service.py",
+        "app/apis/debug/services/get_debug_info_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T19",
+      "full_id": "31954-T19",
+      "status": "Documented",
+      "category": "CODE_FIX",
+      "files_modified": [],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T2602",
+      "full_id": "31954-T2602",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        "app/init_app.py",
+        "app/apis/auth/services/get_token_service.py",
+        "app/apis/users/services/update_user_role_service.py"
+      ],
+      "sde_note_result": "ADDED"
+    },
+    {
+      "id": "T186",
+      "full_id": "31954-T186",
+      "status": "Applied",
+      "category": "CODE_FIX",
+      "files_modified": [
+        ".github/workflows/dependency-audit.yml"
+      ],
+      "sde_note_result": "ADDED"
+    }
+  ]
+}

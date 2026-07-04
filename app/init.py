@@ -1,3 +1,4 @@
+import os
 import secrets
 import string
 
@@ -17,61 +18,37 @@ def generate_random_secret():
     return password
 
 
+def _seed_password(username: str) -> str:
+    """Resolve a seed account's password without hardcoding secrets.
+
+    Reads an optional per-user override from the environment
+    (SEED_PASSWORD_<USERNAME>); otherwise generates a strong random password
+    that satisfies the shared password policy. No plaintext credential is ever
+    embedded in source.
+    """
+    env_key = f"SEED_PASSWORD_{username.upper()}"
+    return os.getenv(env_key) or generate_random_secret()
+
+
 def load_users(db: Session):
-    create_user_if_not_exists(
-        db,
-        username=settings.CHEF_USERNAME,
-        password=generate_random_secret(),
-        first_name="Gustavo",
-        last_name="",
-        phone_number="(505) 146-0195",
-        role=UserRole.CHEF,
-    )
-    create_user_if_not_exists(
-        db,
-        username="Mike",
-        password="kaylee123",
-        first_name="Mike",
-        last_name="",
-        phone_number="(505) 146-0190",
-        role=UserRole.EMPLOYEE,
-    )
-    create_user_if_not_exists(
-        db,
-        username="Saul",
-        password="Th4tsMyP4ssw0rd!",
-        first_name="Saul",
-        last_name="",
-        phone_number="(505) 842-5662",
-        role=UserRole.EMPLOYEE,
-    )
-    create_user_if_not_exists(
-        db,
-        username="hhm",
-        password="12345678",
-        first_name="Howard",
-        last_name="Hamlin",
-        phone_number="(505) 56434-7345",
-        role=UserRole.CUSTOMER,
-    )
-    create_user_if_not_exists(
-        db,
-        username="johndoe",
-        password="password123",
-        first_name="John",
-        last_name="Doe",
-        phone_number="(505) 56434-7346",
-        role=UserRole.CUSTOMER,
-    )
-    create_user_if_not_exists(
-        db,
-        username="alicesmith",
-        password="password456",
-        first_name="Alice",
-        last_name="Smith",
-        phone_number="(505) 53436-7347",
-        role=UserRole.CUSTOMER,
-    )
+    seed_users = [
+        (settings.CHEF_USERNAME, "Gustavo", "", "(505) 146-0195", UserRole.CHEF),
+        ("Mike", "Mike", "", "(505) 146-0190", UserRole.EMPLOYEE),
+        ("Saul", "Saul", "", "(505) 842-5662", UserRole.EMPLOYEE),
+        ("hhm", "Howard", "Hamlin", "(505) 56434-7345", UserRole.CUSTOMER),
+        ("johndoe", "John", "Doe", "(505) 56434-7346", UserRole.CUSTOMER),
+        ("alicesmith", "Alice", "Smith", "(505) 53436-7347", UserRole.CUSTOMER),
+    ]
+    for username, first_name, last_name, phone_number, role in seed_users:
+        create_user_if_not_exists(
+            db,
+            username=username,
+            password=_seed_password(username),
+            first_name=first_name,
+            last_name=last_name,
+            phone_number=phone_number,
+            role=role,
+        )
 
 
 def load_menu(db: Session):

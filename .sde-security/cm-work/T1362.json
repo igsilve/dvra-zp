@@ -1,0 +1,19 @@
+{
+ "cm_id": "T1362",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Web API endpoints (login, password reset, order creation) have no throttling despite slowapi being available (app/rate_limiting.py), allowing brute-force and abuse.",
+  "code_to_fix": "# app/rate_limiting.py defines a Limiter but no endpoint applies @limiter.limit(...).\n# e.g. /token, /reset-password, /reset-password/new-password have no throttling.",
+  "required_fix": "# Apply per-route throttling to sensitive endpoints.\nfrom rate_limiting import limiter\n@router.post(\"/reset-password\")\n@limiter.limit(\"5/minute\")\ndef reset_password(request: Request, ...):\n    ...\n# Apply similar limits to /token and /reset-password/new-password (protects OTP brute force, see T394).",
+  "success_criteria": [
+   "Sensitive endpoints enforce request throttling",
+   "OTP/login brute force is rate-limited",
+   "Throttle responses return 429"
+  ],
+  "title": "Perform message throttling in Web APIs",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T1362/"
+ }
+}

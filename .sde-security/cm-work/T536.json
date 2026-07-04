@@ -1,0 +1,19 @@
+{
+ "cm_id": "T536",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Service endpoints accept request bodies of unbounded size (no limits in app/init_app.py or uvicorn config), enabling denial-of-service via oversized payloads. The menu image import also fetches arbitrary-sized remote content.",
+  "code_to_fix": "# app/init_app.py -- no body-size limit middleware.\n# app/apis/menu/utils.py _image_url_to_base64 downloads full response content with no size cap.",
+  "required_fix": "# Enforce a maximum request body size (middleware, see T35) and cap the size of fetched remote content.\nMAX_IMG = 5 * 1024 * 1024\nresp = requests.get(image_url, stream=True, timeout=5)\ndata = resp.raw.read(MAX_IMG + 1)\nif len(data) > MAX_IMG:\n    raise HTTPException(status_code=413, detail=\"Image too large\")",
+  "success_criteria": [
+   "Incoming request bodies are size-limited",
+   "Remote content fetches are size-capped",
+   "Oversized inputs are rejected with 413"
+  ],
+  "title": "Restrict the size of incoming messages in services",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T536/"
+ }
+}

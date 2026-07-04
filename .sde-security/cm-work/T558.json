@@ -1,0 +1,19 @@
+{
+ "cm_id": "T558",
+ "category": "INFRA",
+ "library_sourced": false,
+ "content_fields": {
+  "title": "Authenticate all other components before any network communication with them",
+  "priority": 9,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T558/",
+  "doc_only": true,
+  "guidance": "Authenticate all components before any network communication (e.g., mutual authentication between the application and the database and any downstream services).",
+  "why_not_code_fixable": {
+   "searched": "docker-compose.yml, app/db/session.py, app/config.py, app/apis/menu/utils.py",
+   "found": "App-to-DB uses password auth over the internal Docker network; outbound image fetch (requests.get) is unauthenticated",
+   "missing": "No mutual TLS / service identity / network-level component authentication is configured",
+   "conclusion": "Enforcing component-to-component authentication (mutual TLS, service accounts, network policy) is a network/infrastructure design concern beyond the application code"
+  },
+  "recommended_action": "Introduce mutual TLS or authenticated service identities between the app and its datastore/services, restrict network reachability (segmentation), and require authenticated channels for all inter-component traffic."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4442",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "bash",
+  "guidance": "Scripts should manage child processes safely (fail on error, avoid orphaned privileged processes). Current scripts lack strict error handling.",
+  "code_to_fix": "# start_app.sh / stop_app.sh / start_game.sh do not set `set -euo pipefail`.",
+  "required_fix": "# Add strict mode and controlled process management.\n#!/usr/bin/env bash\nset -euo pipefail\ntrap 'echo \"error on line $LINENO\" >&2' ERR\n# Ensure background/child processes are tracked and terminated on exit.",
+  "success_criteria": [
+   "Shell scripts use strict mode and quoted variables",
+   "No secrets are hardcoded or logged in scripts",
+   "Scripts run with least privilege and a controlled environment"
+  ],
+  "title": "Manage and protect script processes (Bash/Shell)",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4442/"
+ }
+}

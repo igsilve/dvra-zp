@@ -1,0 +1,19 @@
+{
+ "cm_id": "T4751",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "dockerfile",
+  "guidance": "The runtime image attack surface is larger than necessary: build tools and editors remain, and the base image is a full slim-bookworm with a broad package set. Reducing the surface limits exploitation.",
+  "code_to_fix": "# Dockerfile runtime stage installs gcc, vim, sudo and keeps them in the final image.",
+  "required_fix": "# Reduce attack surface: use a minimal base (e.g. distroless or slim without extra tools), install only libpq runtime,\n# remove build-only packages after compiling wheels in the builder stage, and pin the base image by digest.\n# Keep USER app; add HEALTHCHECK; do not ship compilers/editors in the runtime image.",
+  "success_criteria": [
+   "Runtime image excludes build tools/editors",
+   "Base image is minimal and pinned by digest",
+   "Only runtime dependencies are present"
+  ],
+  "title": "Reduce the attack surface of container images",
+  "priority": 10,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T4751/"
+ }
+}

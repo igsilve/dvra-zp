@@ -1,0 +1,20 @@
+{
+ "cm_id": "T2598",
+ "category": "CODE_FIX",
+ "library_sourced": false,
+ "content_fields": {
+  "language": "python",
+  "guidance": "Queries do not enforce query-level access control: read/write queries in the orders and menu services do not consistently constrain results to the authorized user/role.",
+  "code_to_fix": "# app/apis/orders/services/get_orders_service.py / get_order_service.py\n# Queries select by id without a user/role predicate.",
+  "required_fix": "# Add access-control predicates to every query touching user-owned data.\norders = db.query(Order).filter(Order.user_id == current_user.id).all()\n# Restrict privileged listing (all orders / delivery view) to Employee/Chef roles only.",
+  "success_criteria": [
+   "Every query constrains rows to what the caller is authorized to see",
+   "Privileged queries are gated by role",
+   "No query returns other users' records to a Customer"
+  ],
+  "category": "CODE_FIX",
+  "title": "Implement query-level access control",
+  "priority": 8,
+  "link": "https://cd.sdelements.com/bunits/igsilve-business-unit/dvra/dvra-zp/tasks/31954-T2598/"
+ }
+}
